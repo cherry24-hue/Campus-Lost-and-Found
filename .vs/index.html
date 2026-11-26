@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">LF<span>Hub.</span></div>
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#items">▣ All Items</a>
+            <a href="#items" onclick="setFilter('Lost')">⌕ Lost Items</a>
+            <a href="#items" onclick="setFilter('Found')">✓ Found Items</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Campus Lost & Found Hub</p>
+            <small>Helping students find what matters.</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2>Campus Lost & Found Hub</h2>
+                <p>Manage and track lost and found belongings.</p>
+            </div>
+            <button class="primary-btn" onclick="openModal()">+ Report an Item</button>
+        </header>
+
+        <section id="dashboard">
+            <div class="welcome">
+                <div>
+                    <h1>Welcome to your Dashboard!</h1>
+                    <p>Keep track of lost and found items around campus.</p>
+                </div>
+                <span class="welcome-icon">✦</span>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Total Items</span>
+                    <h2 id="totalCount">0</h2>
+                    <small>All recorded reports</small>
+                </div>
+                <div class="stat-card">
+                    <span>Lost Items</span>
+                    <h2 id="lostCount">0</h2>
+                    <small>Items reported lost</small>
+                </div>
+                <div class="stat-card">
+                    <span>Found Items</span>
+                    <h2 id="foundCount">0</h2>
+                    <small>Items reported found</small>
+                </div>
+                <div class="stat-card">
+                    <span>Returned Items</span>
+                    <h2 id="returnedCount">0</h2>
+                    <small>Successfully returned</small>
+                </div>
+            </div>
+        </section>
+
+        <section id="items" class="items-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Item Reports</h2>
+                    <p>View and manage reported belongings.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="searchInput"
+                    placeholder="Search item name or location...">
+
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Documents">Documents</option>
+                    <option value="School Supplies">School Supplies</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option value="Lost">Lost</option>
+                    <option value="Found">Found</option>
+                    <option value="Claimed">Claimed</option>
+                    <option value="Returned">Returned</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ITEM NAME</th>
+                            <th>CATEGORY</th>
+                            <th>LOCATION</th>
+                            <th>DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemTable"></tbody>
+                </table>
+                <div id="emptyState" class="empty-state">
+                    <div>📦</div>
+                    <h3>No items found</h3>
+                    <p>Start by reporting a lost or found item.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Campus Lost & Found Hub. All rights reserved.
+        </footer>
+    </main>
+
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle">Report an Item</h2>
+                    <p>Enter the details of the item below.</p>
+                </div>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+
+            <form id="itemForm">
+                <input type="hidden" id="editId">
+
+                <label>Item Name</label>
+                <input type="text" id="itemName" placeholder="e.g. Black Wallet" required>
+
+                <label>Category</label>
+                <select id="itemCategory" required>
+                    <option value="">Select category</option>
+                    <option>Electronics</option>
+                    <option>Accessories</option>
+                    <option>Documents</option>
+                    <option>School Supplies</option>
+                    <option>Others</option>
+                </select>
+
+                <label>Location</label>
+                <input type="text" id="itemLocation" placeholder="Where was it lost or found?" required>
+
+                <label>Date</label>
+                <input type="date" id="itemDate" required>
+
+                <label>Status</label>
+                <select id="itemStatus" required>
+                    <option value="Lost">Lost</option>
+                    <option value="Found">Found</option>
+                    <option value="Claimed">Claimed</option>
+                    <option value="Returned">Returned</option>
+                </select>
+
+                <label>Description</label>
+                <textarea id="itemDescription" placeholder="Additional details..."></textarea>
+
+                <button type="submit" class="primary-btn save-btn">Save Item</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
